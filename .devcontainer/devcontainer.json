@@ -1,0 +1,71 @@
+{
+  "name": "fluentd-sidecar-injector",
+  "image": "mcr.microsoft.com/devcontainers/go:2-1.26-trixie",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-outside-of-docker:1": {
+      "moby": false
+    }
+  },
+  "remoteUser": "vscode",
+  "updateRemoteUserUID": true,
+  "mounts": [
+    "source=${localEnv:HOME}/.claude,target=/home/vscode/.claude,type=bind,consistency=cached",
+    "source=${localEnv:HOME}/.claude.json,target=/home/vscode/.claude.json,type=bind,consistency=cached"
+  ],
+  "onCreateCommand": "bash .devcontainer/scripts/on-create.sh",
+  "waitFor": "onCreateCommand",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "golang.go",
+        "eamodio.gitlens",
+        "editorconfig.editorconfig",
+        "redhat.vscode-yaml",
+        "ms-kubernetes-tools.vscode-kubernetes-tools",
+        "anthropic.claude-code"
+      ],
+      "settings": {
+        "go.toolsManagement.checkForUpdates": "off",
+        "go.useLanguageServer": true,
+        "go.lintTool": "golangci-lint-v2",
+        "go.lintOnSave": "package",
+        "go.vetOnSave": "package",
+        "go.testEnvVars": {
+          "GODEBUG": "x509keypairleaf=0"
+        },
+        "gopls": {
+          "ui.semanticTokens": true,
+          "ui.diagnostic.staticcheck": true,
+          "ui.diagnostic.analyses": {
+            "unusedparams": true,
+            "unusedwrite": true,
+            "shadow": true
+          },
+          "ui.codelenses": {
+            "generate": true,
+            "test": true,
+            "tidy": true,
+            "upgrade_dependency": true
+          },
+          "ui.inlayhint.hints": {
+            "assignVariableTypes": true,
+            "compositeLiteralFields": true,
+            "constantValues": true,
+            "functionTypeParameters": true,
+            "parameterNames": true,
+            "rangeVariableTypes": true
+          },
+          "build.directoryFilters": [
+            "-bin"
+          ]
+        },
+        "[go]": {
+          "editor.formatOnSave": true,
+          "editor.codeActionsOnSave": {
+            "source.organizeImports": "explicit"
+          }
+        }
+      }
+    }
+  }
+}
